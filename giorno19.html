@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Giorno 19 — Outfit di Natale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bordeaux: #4A0E17;
+      --bordeaux-scuro: #2A060C;
+      --verde: #1B3B2B;
+      --oro: #D4AF37;
+      --oro-chiaro: #F3D87B;
+      --crema: #FDF6E7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #5A111C 0%, var(--bordeaux-scuro) 100%);
+      color: var(--crema);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 18px 12px 40px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .badge-giorno {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--oro);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      color: var(--oro-chiaro);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .sottotitolo {
+      font-size: 0.84rem;
+      color: rgba(253, 246, 231, 0.88);
+    }
+
+    .game-box {
+      background: linear-gradient(145deg, var(--verde), #11261C);
+      border: 2px solid var(--oro);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .istruzione {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--oro-chiaro);
+      margin-bottom: 12px;
+      min-height: 1.4em;
+    }
+
+    .griglia {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .slot {
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 8px;
+      color: var(--crema);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: default;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .slot.selezionabile {
+      cursor: pointer;
+      border-color: var(--oro);
+    }
+
+    .slot.selezionabile:hover,
+    .slot.selezionabile:active {
+      transform: scale(0.97);
+      border-color: #FFFFFF;
+      box-shadow: 0 0 14px rgba(243, 216, 123, 0.55);
+    }
+
+    .slot.confermato {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--oro-chiaro);
+      box-shadow: 0 0 12px rgba(243, 216, 123, 0.35);
+      cursor: default;
+    }
+
+    .slot-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--oro);
+      margin-bottom: 6px;
+    }
+
+    .badge-stato {
+      font-size: 0.6rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(253, 246, 231, 0.14);
+      color: var(--crema);
+    }
+
+    .slot.selezionabile .badge-stato {
+      background: #FFFFFF;
+      color: var(--bordeaux-scuro);
+    }
+
+    .slot.confermato .badge-stato {
+      background: var(--oro);
+      color: var(--bordeaux-scuro);
+    }
+
+    .finestra {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #FCFCE8;
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .finestra img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .etichetta-pezzo {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      min-height: 2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .btn-azione {
+      width: 100%;
+      background: linear-gradient(135deg, var(--oro), #B58C20);
+      color: var(--bordeaux-scuro);
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      touch-action: manipulation;
+    }
+
+    .btn-azione:active {
+      transform: scale(0.98);
+    }
+
+    .btn-azione:disabled {
+      background: rgba(253, 246, 231, 0.18);
+      color: rgba(253, 246, 231, 0.7);
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .finale {
+      display: none;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .finale.attiva {
+      display: block;
+    }
+
+    .griglia-finale {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .card-finale {
+      background: #FCFCE8;
+      border-radius: 12px;
+      padding: 8px;
+      color: var(--bordeaux-scuro);
+    }
+
+    .thumb-finale {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .thumb-finale img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .cat-finale {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--verde);
+    }
+
+    .nome-finale {
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .btn-restart {
+      background: linear-gradient(135deg, var(--oro), #B58C20);
+      color: var(--bordeaux-scuro);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge-giorno">Giorno 19</span>
+      <h1>Scegli il tuo outfit per il giorno di Natale</h1>      
+    </header>
+
+    <main class="game-box" id="box-gioco">
+      <div class="istruzione" id="istruzione">Premi STOP per fermare tutte le categorie</div>
+      <div class="griglia" id="griglia"></div>
+      <button type="button" class="btn-azione" id="btn-azione">STOP</button>
+    </main>
+
+    <section class="game-box finale" id="box-finale">
+      <div class="istruzione">Outfit completato! 🎄</div>
+      <div class="griglia-finale" id="griglia-finale"></div>
+      <button type="button" class="btn-restart" id="btn-restart">Ricomincia</button>
+    </section>
+  </div>
+
+  <script>
+    const categorie = [
+      {
+        id: "top",
+        nome: "Top",
+        pezzi: [
+          { nome: "Camicia bordeaux", img: "top1.png" },
+          { nome: "Maglione verde", img: "top2.png" },
+          { nome: "Dolcevita bianco", img: "top3.png" },
+          { nome: "Maglione renne", img: "top4.png" }
+        ]
+      },
+      {
+        id: "bottom",
+        nome: "Inferiore",
+        pezzi: [
+          { nome: "Jeans larghi", img: "bottom1.png" },
+          { nome: "Gonna velluto", img: "bottom2.png" },
+          { nome: "Pantaloni tartan", img: "bottom3.png" },
+          { nome: "Pantaloni marroni", img: "bottom4.png" }
+        ]
+      },
+      {
+        id: "shoes",
+        nome: "Scarpe",
+        pezzi: [
+          { nome: "Sneakers verdi", img: "shoes1.png" },
+          { nome: "Scarpe da elfo", img: "shoes2.png" },
+          { nome: "Décolleté bordeaux", img: "shoes3.png" },
+          { nome: "Ciabatte natalizie", img: "shoes4.png" }
+        ]
+      },
+      {
+        id: "accessories",
+        nome: "Accessori",
+        pezzi: [
+          { nome: "Cappello Natale", img: "accessories1.png" },
+          { nome: "Cerchietto renna", img: "accessories2.png" },
+          { nome: "Cappello elfo", img: "accessories3.png" },
+          { nome: "Barba Babbo Natale", img: "accessories4.png" }
+        ]
+      }
+    ];
+
+    const VELOCITA_MS = 140;
+
+    let indici = categorie.map((c) => Math.floor(Math.random() * c.pezzi.length));
+    let confermate = [false, false, false, false];
+    let scelteFinali = [null, null, null, null];
+    let fase = "girando"; // "girando" | "scelta"
+    let timer = null;
+    const refs = [];
+
+    const istruzione = document.getElementById("istruzione");
+    const griglia = document.getElementById("griglia");
+    const btnAzione = document.getElementById("btn-azione");
+    const boxGioco = document.getElementById("box-gioco");
+    const boxFinale = document.getElementById("box-finale");
+    const grigliaFinale = document.getElementById("griglia-finale");
+    const btnRestart = document.getElementById("btn-restart");
+
+    function costruisciGriglia() {
+      griglia.innerHTML = "";
+      refs.length = 0;
+
+      categorie.forEach((cat, idx) => {
+        const pezzoAttuale = cat.pezzi[indici[idx]];
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot";
+
+        const topBar = document.createElement("div");
+        topBar.className = "slot-top";
+
+        const lblCat = document.createElement("span");
+        lblCat.textContent = cat.nome;
+
+        const badge = document.createElement("span");
+        badge.className = "badge-stato";
+        badge.textContent = "In giro";
+
+        topBar.appendChild(lblCat);
+        topBar.appendChild(badge);
+
+        const finestra = document.createElement("div");
+        finestra.className = "finestra";
+
+        const img = document.createElement("img");
+        img.src = pezzoAttuale.img;
+        img.alt = pezzoAttuale.nome;
+        finestra.appendChild(img);
+
+        const etichetta = document.createElement("div");
+        etichetta.className = "etichetta-pezzo";
+        etichetta.textContent = pezzoAttuale.nome;
+
+        btn.appendChild(topBar);
+        btn.appendChild(finestra);
+        btn.appendChild(etichetta);
+
+        btn.addEventListener("click", () => {
+          if (fase !== "scelta" || confermate[idx]) return;
+          confermaPezzo(idx);
+        });
+
+        griglia.appendChild(btn);
+        refs.push({ btn, badge, img, etichetta });
+      });
+
+      aggiornaStatiUI();
+    }
+
+    function aggiornaStatiUI() {
+      refs.forEach((r, idx) => {
+        r.btn.classList.remove("selezionabile", "confermato");
+        if (confermate[idx]) {
+          r.btn.classList.add("confermato");
+          r.badge.textContent = "Bloccato";
+        } else if (fase === "scelta") {
+          r.btn.classList.add("selezionabile");
+          r.badge.textContent = "Scegli";
+        } else {
+          r.badge.textContent = "In giro";
+        }
+      });
+
+      if (fase === "girando") {
+        istruzione.textContent = "Premi STOP per fermare tutte le categorie";
+        btnAzione.disabled = false;
+        btnAzione.textContent = "STOP";
+      } else {
+        istruzione.textContent = "Tocca uno dei pezzi usciti per bloccarlo";
+        btnAzione.disabled = true;
+        btnAzione.textContent = "Scegli un pezzo...";
+      }
+    }
+
+    function fermaTutto() {
+      clearInterval(timer);
+      timer = null;
+      fase = "scelta";
+      aggiornaStatiUI();
+    }
+
+    function confermaPezzo(idx) {
+      confermate[idx] = true;
+      const pezzo = categorie[idx].pezzi[indici[idx]];
+      scelteFinali[idx] = {
+        catNome: categorie[idx].nome,
+        img: pezzo.img,
+        pezzoNome: pezzo.nome
+      };
+
+      aggiornaStatiUI();
+
+      if (confermate.every(Boolean)) {
+        setTimeout(mostraFinale, 500);
+      } else {
+        fase = "girando";
+        avviaRotazione();
+      }
+    }
+
+    function tick() {
+      categorie.forEach((cat, idx) => {
+        if (confermate[idx]) return;
+        indici[idx] = (indici[idx] + 1) % cat.pezzi.length;
+        const pezzo = cat.pezzi[indici[idx]];
+        refs[idx].img.src = pezzo.img;
+        refs[idx].img.alt = pezzo.nome;
+        refs[idx].etichetta.textContent = pezzo.nome;
+      });
+    }
+
+    function avviaRotazione() {
+      clearInterval(timer);
+      fase = "girando";
+      aggiornaStatiUI();
+      timer = setInterval(tick, VELOCITA_MS);
+    }
+
+    function mostraFinale() {
+      clearInterval(timer);
+      timer = null;
+      boxGioco.style.display = "none";
+      boxFinale.classList.add("attiva");
+      grigliaFinale.innerHTML = "";
+
+      scelteFinali.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card-finale";
+
+        const thumb = document.createElement("div");
+        thumb.className = "thumb-finale";
+
+        const img = document.createElement("img");
+        img.src = item.img;
+        img.alt = item.pezzoNome;
+        thumb.appendChild(img);
+
+        const cLbl = document.createElement("div");
+        cLbl.className = "cat-finale";
+        cLbl.textContent = item.catNome;
+
+        const pLbl = document.createElement("div");
+        pLbl.className = "nome-finale";
+        pLbl.textContent = item.pezzoNome;
+
+        card.appendChild(thumb);
+        card.appendChild(cLbl);
+        card.appendChild(pLbl);
+        grigliaFinale.appendChild(card);
+      });
+    }
+
+    btnAzione.addEventListener("click", () => {
+      if (fase === "girando") {
+        fermaTutto();
+      }
+    });
+
+    btnRestart.addEventListener("click", () => {
+      indici = categorie.map((c) => Math.floor(Math.random() * c.pezzi.length));
+      confermate = [false, false, false, false];
+      scelteFinali = [null, null, null, null];
+      boxFinale.classList.remove("attiva");
+      boxGioco.style.display = "block";
+      costruisciGriglia();
+      avviaRotazione();
+    });
+
+    costruisciGriglia();
+    avviaRotazione();
+  </script>
+</body>
+</html>
