@@ -34,9 +34,102 @@
       padding: 18px 12px 40px;
     }
 
-    .container {
+    /* 1. Schermata iniziale con il pacco */
+    .gift-screen {
+      min-height: calc(100vh - 58px);
       width: 100%;
       max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .day-badge {
+      background: var(--oro);
+      color: var(--bordeaux-scuro);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 10px 26px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .gift-img {
+      width: 68%;
+      max-width: 290px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+      animation: dondolaPacco 2.4s ease-in-out infinite;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gift-img.aprendo {
+      animation: scuotiEApri 0.55s ease-in-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes dondolaPacco {
+      0%, 100% {
+        transform: rotate(-2.5deg) translateY(0) scale(1);
+      }
+      50% {
+        transform: rotate(2.5deg) translateY(-7px) scale(1.025);
+      }
+    }
+
+    @keyframes scuotiEApri {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      20% {
+        transform: rotate(-10deg) scale(1.06);
+      }
+      40% {
+        transform: rotate(10deg) scale(1.08);
+      }
+      60% {
+        transform: rotate(-8deg) scale(1.05);
+      }
+      80% {
+        transform: rotate(6deg) scale(1.02);
+      }
+      100% {
+        transform: rotate(0deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .tap-hint {
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--crema);
+      opacity: 0.92;
+      animation: pulsaScritta 2s ease-in-out infinite;
+    }
+
+    @keyframes pulsaScritta {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+
+    /* 2. Gioco Top 10 */
+    .container {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .container.active {
+      display: block;
     }
 
     header {
@@ -253,7 +346,15 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- 1. SCHERMATA INIZIALE CON IL PACCO -->
+  <div class="gift-screen" id="giftScreen">
+    <div class="day-badge">GIORNO 18</div>
+    <img src="Pacco_chiuso18.png" alt="Pacco Giorno 18" class="gift-img" id="giftImg" onclick="apriGioco()">
+    <p class="tap-hint">Tocca il pacco per scoprire la sorpresa di oggi! ✨</p>
+  </div>
+
+  <!-- 2. GIOCO TOP 10 -->
+  <div class="container" id="top10Game">
     <header>
       <span class="badge-giorno">Giorno 18</span>
       <p class="sottotitolo">Pesca una card e tocca il numero dove vuoi metterla sopra!</p>
@@ -297,6 +398,7 @@
     let posizioni = Array(10).fill(null);
     let cardAttuale = null;
     let staEstraendo = false;
+    let staAprendoPacco = false;
 
     const cartinaImgEl = document.getElementById("cartina-img");
     const overlayEl = document.getElementById("slots-overlay");
@@ -307,6 +409,19 @@
     const istruzioneEl = document.getElementById("istruzione");
     const azioniFinaliEl = document.getElementById("azioni-finali");
     const btnReset = document.getElementById("btn-reset");
+
+    function apriGioco() {
+      if (staAprendoPacco) return;
+      staAprendoPacco = true;
+      const giftImgEl = document.getElementById("giftImg");
+      giftImgEl.classList.add("aprendo");
+
+      setTimeout(() => {
+        document.getElementById("giftScreen").style.display = "none";
+        document.getElementById("top10Game").classList.add("active");
+        attivaOverlaySePronto();
+      }, 520);
+    }
 
     function attivaOverlaySePronto() {
       if (cartinaImgEl.complete && cartinaImgEl.naturalWidth > 0) {
