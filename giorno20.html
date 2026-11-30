@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Giorno 20 — L'Impiccato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-casella: #2F554C;
+      --verde-scuro: #144527;
+      --verde-ok: #1E5631;
+      --grigio-err: #C8CDD3;
+      --oro: #D4AF37;
+      --crema-tasto: #FFF9E6;
+      --bordo-tasto: #D6B64A;
+      --testo-tasto: #1E293B;
+      --bordeaux-scuro: #2A060C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #5A111C 0%, var(--bordeaux-scuro) 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 14px 10px 36px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .scheda-gioco {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--oro);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      background: url("sfondo20.png") center / 100% 100% no-repeat #F9F5E3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 106px 12px 92px;
+    }
+
+    .parola-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-top: -16px;
+      margin-bottom: 18px;
+    }
+
+    .casella {
+      width: 32px;
+      height: 38px;
+      background: var(--verde-casella);
+      border: 1.5px solid var(--verde-scuro);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+    }
+
+    .casella.scoperta {
+      background: var(--verde-scuro);
+    }
+
+    .casella.mancata {
+      background: #8E1B24;
+      border-color: #5C0E14;
+    }
+
+    .tastiera {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .riga-tasti {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .tasto {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 34px;
+      height: 38px;
+      background: var(--crema-tasto);
+      color: var(--testo-tasto);
+      border: 1.5px solid var(--bordo-tasto);
+      border-radius: 7px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.12);
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .tasto:active:not(:disabled) {
+      transform: scale(0.93);
+    }
+
+    .tasto.giusta {
+      background: var(--verde-ok);
+      border-color: #143A21;
+      color: #FFFFFF;
+    }
+
+    .tasto.sbagliata {
+      background: var(--grigio-err);
+      border-color: #A0A7B0;
+      color: #FFFFFF;
+      opacity: 0.65;
+    }
+
+    .tasto:disabled {
+      cursor: default;
+    }
+
+    .vite-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255, 253, 247, 0.92);
+      border: 1.5px solid var(--bordo-tasto);
+      border-radius: 999px;
+      padding: 6px 16px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .fiocco-vita {
+      position: relative;
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .fiocco-vita.perso {
+      opacity: 0.35;
+      filter: grayscale(0.8);
+      transform: scale(0.9);
+    }
+
+    .fiocco-vita.perso::after {
+      content: "✕";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #C92A2A;
+      text-shadow: 0 0 3px #FFFFFF;
+    }
+
+    .esito-box {
+      margin-top: 8px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .esito-box.visibile {
+      display: flex;
+    }
+
+    .esito-testo {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--verde-scuro);
+      background: rgba(255, 253, 247, 0.9);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--bordo-tasto);
+    }
+
+    .btn-restart {
+      background: linear-gradient(135deg, var(--oro), #B58C20);
+      color: var(--bordeaux-scuro);
+      border: 1px solid #8A6812;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="scheda-gioco">
+      <div class="parola-box" id="parola-box"></div>
+
+      <div class="tastiera" id="tastiera"></div>
+
+      <div class="vite-pill" id="vite-pill" aria-label="Tentativi rimasti"></div>
+
+      <div class="esito-box" id="esito-box">
+        <div class="esito-testo" id="esito-testo"></div>
+        <button type="button" class="btn-restart" id="btn-restart">Gioca ancora</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PAROLA_SEGRETA = "CAMINETTO";
+    const MAX_ERRORI = 5;
+    const RIGHE_TASTIERA = [
+      "QWERTYUIOP".split(""),
+      "ASDFGHJKL".split(""),
+      "ZXCVBNM".split("")
+    ];
+
+    let lettereProvate = new Set();
+    let errori = 0;
+    let partitaFinita = false;
+
+    const parolaBox = document.getElementById("parola-box");
+    const tastieraEl = document.getElementById("tastiera");
+    const vitePill = document.getElementById("vite-pill");
+    const esitoBox = document.getElementById("esito-box");
+    const esitoTesto = document.getElementById("esito-testo");
+    const btnRestart = document.getElementById("btn-restart");
+
+    function creaTastiera() {
+      tastieraEl.innerHTML = "";
+      RIGHE_TASTIERA.forEach((riga) => {
+        const rigaEl = document.createElement("div");
+        rigaEl.className = "riga-tasti";
+
+        riga.forEach((let) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tasto";
+          btn.textContent = let;
+          btn.dataset.lettera = let;
+          btn.addEventListener("click", () => tentativo(let));
+          rigaEl.appendChild(btn);
+        });
+
+        tastieraEl.appendChild(rigaEl);
+      });
+    }
+
+    function renderFiocchi() {
+      vitePill.innerHTML = "";
+      for (let i = 0; i < MAX_ERRORI; i++) {
+        const fiocco = document.createElement("span");
+        fiocco.className = i < errori ? "fiocco-vita perso" : "fiocco-vita";
+        fiocco.textContent = "🎀";
+        vitePill.appendChild(fiocco);
+      }
+    }
+
+    function renderParola(rivelaTutto = false) {
+      parolaBox.innerHTML = "";
+      PAROLA_SEGRETA.toUpperCase().split("").forEach((ch) => {
+        const casella = document.createElement("div");
+        casella.className = "casella";
+        const indovinata = lettereProvate.has(ch);
+
+        if (indovinata) {
+          casella.textContent = ch;
+          casella.classList.add("scoperta");
+        } else if (rivelaTutto) {
+          casella.textContent = ch;
+          casella.classList.add("mancata");
+        } else {
+          casella.textContent = "";
+        }
+
+        parolaBox.appendChild(casella);
+      });
+    }
+
+    function disabilitaTastiera() {
+      tastieraEl.querySelectorAll(".tasto").forEach((b) => {
+        b.disabled = true;
+      });
+    }
+
+    function controllaFinePartita() {
+      const parolaUpper = PAROLA_SEGRETA.toUpperCase();
+      const tuttaIndovinata = parolaUpper
+        .split("")
+        .every((ch) => lettereProvate.has(ch));
+
+      if (tuttaIndovinata) {
+        partitaFinita = true;
+        disabilitaTastiera();
+        esitoTesto.textContent = "Grande! Parola indovinata!";
+        esitoBox.classList.add("visibile");
+      } else if (errori >= MAX_ERRORI) {
+        partitaFinita = true;
+        renderParola(true);
+        disabilitaTastiera();
+        esitoTesto.textContent = `Era ${parolaUpper}!`;
+        esitoBox.classList.add("visibile");
+      }
+    }
+
+    function tentativo(lettera) {
+      if (partitaFinita || lettereProvate.has(lettera)) return;
+      lettereProvate.add(lettera);
+
+      const btn = tastieraEl.querySelector(`[data-lettera="${lettera}"]`);
+      const presente = PAROLA_SEGRETA.toUpperCase().includes(lettera);
+
+      if (presente) {
+        if (btn) {
+          btn.classList.add("giusta");
+          btn.disabled = true;
+        }
+      } else {
+        errori++;
+        if (btn) {
+          btn.classList.add("sbagliata");
+          btn.disabled = true;
+        }
+        renderFiocchi();
+      }
+
+      renderParola(false);
+      controllaFinePartita();
+    }
+
+    function riavvia() {
+      lettereProvate = new Set();
+      errori = 0;
+      partitaFinita = false;
+      esitoBox.classList.remove("visibile");
+      creaTastiera();
+      renderFiocchi();
+      renderParola(false);
+    }
+
+    btnRestart.addEventListener("click", riavvia);
+
+    creaTastiera();
+    renderFiocchi();
+    renderParola(false);
+  </script>
+</body>
+</html>
